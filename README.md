@@ -45,6 +45,10 @@ Projects written in Rust for the Miden compiler (`cargo-miden`) are no longer su
 - `--entrypoint <ENTRYPOINT>` Entrypoint package relative to `PROJECT_PATH` identifying the main package (defaults to `.`).
 - `--verifier-url <VERIFIER_URL>` Verification API endpoint (defaults to `https://miden-source-code-verification-api-registry.walnut.dev`).
 
+### When the verifier is busy
+
+A verifier that is busy, or whose verifications are paused, answers `503`: `miden-verify` waits the time it asks for and sends the request again, up to three times. The verifier also limits verifications per client address (30 a minute): past that it answers `429`, which is reported with the time to wait and not sent again.
+
 ## License
 
 MIT
