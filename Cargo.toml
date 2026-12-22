@@ -1,10 +1,9 @@
 [package]
 name = "miden-verify"
-version = "0.8.0"
+version = "0.9.0"
 description = "Verify Miden accounts and notes from the command line."
 authors = ["Miden contributors"]
 repository = "https://github.com/walnuthq/miden-verify"
-homepage = "https://github.com/walnuthq/miden-verify"
 documentation = "https://github.com/walnuthq/miden-verify"
 categories = ["command-line-utilities"]
 keywords = ["miden"]
@@ -15,7 +14,8 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0"
 clap = { version = "4.6", features = ["derive"] }
-miden-protocol = { version = "=0.18.0" }
-tokio = { version = "1.53", features = ["rt-multi-thread", "net", "macros", "fs"] }
+miden-protocol = { version = "=0.19.0" }
+tokio = { version = "1.55", features = ["rt-multi-thread", "net", "macros", "fs", "time"] }
 reqwest = { version = "0.13", features = ["json"] }
 serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
