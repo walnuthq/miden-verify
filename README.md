@@ -55,8 +55,8 @@ A note ID carries no network, so a note is looked up on `--network-id` (`mtst` b
 ### What the verifier accepts
 
 - An account is verified one package at a time: a package (an account component) verifies when all its account procedures are in the account. Run `miden verify` once per package of an account made of several.
-- Standard code is never verified, whatever project is sent: an account made of standard components alone (a basic wallet, a faucet), or a standard note such as P2ID.
-- The project must hold the code of every procedure it invokes, in its own sources or a path dependency's. One that invokes a procedure by MAST root without its code is refused, even when it matches.
+- Standard code is never verified, whatever project is sent: an account made of standard components alone (a basic wallet, a faucet), or a standard note such as P2ID. A copy of their source is answered `could not be verified`.
+- The project must hold the code of every procedure it invokes, in its own sources or a path dependency's. One that invokes a procedure by MAST root without its code is refused with an error that names the roots, even when it matches.
 - The uploaded files must fit in a request of 1 MB.
 
 ### Rust projects
